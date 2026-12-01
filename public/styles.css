@@ -1,0 +1,81 @@
+/* VOICE: sober and exact, a pre-sales architect's notebook rather than an arcade.
+   IDEA: the deal as a Seoul metro line; each meeting is a station, the final gate the terminus.
+   PICTURE: the line diagram with station dots across the top, three gauges beneath it.
+   COLOUR and TYPE: white ground, ink #10131a, prussian #0b4f8a line, carmine #c1121f for risk; Literata + Noto Sans KR.
+   LAYOUT: fixed header with line and gauges; one card at a time below, choices as large buttons. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mute:light-dark(#545b68,#a2a9b6);
+--rule:light-dark(#d9dde4,#2a303b);--pane:light-dark(#f4f6f9,#161b23);
+--pr:light-dark(#0b4f8a,#6fa8e0);--prf:light-dark(#e3edf7,#14273d);--ca:light-dark(#c1121f,#ff6b6b);--caf:light-dark(#fbe7e8,#3a1619);
+--ok:light-dark(#1b6b3a,#6fd19a);--on:light-dark(#ffffff,#0f1217)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,"Noto Sans KR",Georgia,serif;overflow-x:clip}
+.ko,:lang(ko){font-family:"Noto Sans KR",Literata,sans-serif}
+a{color:var(--pr)}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{border-bottom:1px solid var(--rule);padding:22px 0 14px;background:var(--bg)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+.kicker{margin:0;font-size:14px;color:var(--mute)}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:.1em 0 .5em}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;margin:.2em 0 .5em;text-wrap:balance}
+h3{font-size:18px;margin:1.2em 0 .4em}
+p{max-width:68ch}
+.note{font-size:14px;color:var(--mute)}
+.line{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.line::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:9px;height:6px;border-radius:3px;background:var(--rule)}
+.line .fill{position:absolute;left:calc(100%/12);top:9px;height:6px;border-radius:3px;background:var(--pr);transition:width .5s}
+.line li{position:relative;text-align:center;font-size:13px;color:var(--mute);line-height:1.2}
+.line li i{display:block;width:24px;height:24px;margin:0 auto 6px;border-radius:50%;background:var(--bg);border:4px solid var(--rule);position:relative;z-index:1;transition:all .3s}
+.line li.done i{border-color:var(--pr);background:var(--pr)}
+.line li.now i{border-color:var(--pr);background:var(--bg);box-shadow:0 0 0 4px var(--prf)}
+.line li.now{color:var(--ink);font-weight:600}
+@media(max-width:560px){.line li span{display:none}.line li.now span{display:block;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.line{margin-bottom:28px}.line li:first-child.now span{left:0;transform:none}.line li:last-child.now span{left:auto;right:0;transform:none}}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.meters{grid-template-columns:minmax(0,1fr);gap:6px}}
+.m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:14px}
+.m b{font-variant-numeric:tabular-nums}
+.m .bar{grid-column:1/-1;height:8px;background:var(--pane);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.m .bar i{display:block;height:100%;background:var(--pr);transition:width .5s}
+.m.low .bar i{background:var(--ca)}
+.delta{font-size:13px;margin-left:6px}.delta.up{color:var(--ok)}.delta.down{color:var(--ca)}
+main{padding:28px 0 12px}
+.card{border:1.5px solid var(--ink);border-radius:6px;padding:clamp(18px,3vw,30px);background:var(--bg);margin-bottom:20px}
+.who{margin:0;font-size:14px;color:var(--mute)}
+.quote{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:.3em 0 .6em;max-width:40ch}
+.choices{display:grid;gap:10px;margin-top:16px}
+.choice{display:block;width:100%;text-align:left;font:16px/1.45 Literata,serif;color:var(--ink);background:var(--pane);border:1.5px solid var(--rule);border-radius:6px;padding:14px 16px;min-height:44px;cursor:pointer}
+.choice:hover{border-color:var(--pr)}
+.choice[aria-pressed=true]{border-color:var(--pr);background:var(--prf)}
+.choice:disabled{cursor:default}
+.choice.best{border-color:var(--ok)}
+.fb{margin-top:16px;border-left:4px solid var(--pr);padding:8px 0 8px 14px}
+.fb.bad{border-color:var(--ca)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.fx span{font-size:13px;padding:3px 8px;border-radius:12px;background:var(--pane)}
+.fx .up{color:var(--ok)}.fx .down{color:var(--ca)}
+.src{font-size:13px}
+.btn{font:600 16px/1.2 Literata,serif;min-height:44px;padding:11px 18px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.btn.pri{background:var(--pr);border-color:var(--pr);color:var(--on)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ca);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:10px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--ca);font-weight:600}
+.status{font-size:15px;min-height:1.5em;margin:10px 0}
+.gauge{height:16px;border:1px solid var(--rule);border-radius:8px;background:var(--pane);position:relative;overflow:hidden;margin:6px 0}
+.gauge i{display:block;height:100%;width:0;background:var(--pr);transition:width .4s}
+.gauge b{position:absolute;top:0;bottom:0;width:2px;background:var(--ca)}
+details{margin:6px 0}
+summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.out{white-space:pre-wrap;font-size:15px;background:var(--pane);padding:10px;border-radius:4px}
+.verdict{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:.1em 0 .4em}
+.verdict.won{color:var(--ok)}.verdict.lost{color:var(--ca)}
+.debrief li{margin:8px 0}
+.foot{font-size:13px;color:var(--mute);padding-bottom:40px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.scroll{overflow-x:auto}

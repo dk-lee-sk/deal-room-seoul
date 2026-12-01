@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Room: Seoul</title>
+<meta name="description" content="A five-minute simulation of an enterprise Claude deal at a Korean bank, ending in a live Korean-language evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">A deal simulation in six stops</p>
+    <h1>Deal Room: Seoul</h1>
+    <ol class="line" id="line" aria-label="Deal stages"></ol>
+    <div class="meters" id="meters" aria-live="polite"></div>
+  </div>
+</header>
+
+<main class="wrap" id="stage">
+  <section class="card" id="intro">
+    <p class="who">Your role</p>
+    <h2>You are the Applied AI Architect on Bank K, a fictional Korean commercial bank.</h2>
+    <p>Over five meetings you will choose how to scope, prove, secure and launch a Claude deployment for loan-document review. Each choice moves three meters: <b>CISO trust</b>, <b>business value</b> and <b>deal speed</b>. At the final gate, Claude answers the bank’s Korean test cases live, a second Claude call grades them, and the result decides the deal.</p>
+    <p class="note">About five minutes. Regulatory and market facts are sourced; the bank, people and test documents are fictional.</p>
+    <button class="btn pri" id="startBtn" type="button">Start the first meeting</button>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Independent project by DK Lee, December 2026. Not affiliated with or endorsed by Anthropic, AWS or any bank. Code on <a href="https://github.com/dk-lee-sk/deal-room-seoul">GitHub</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

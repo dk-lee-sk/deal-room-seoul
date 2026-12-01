@@ -1,0 +1,10 @@
+{
+  "name": "deal-room-seoul",
+  "private": true,
+  "type": "module",
+  "description": "A five-minute deal simulation for an enterprise Claude deployment in Korea, ending in a live Korean-language eval.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "license": "MIT"
+}
