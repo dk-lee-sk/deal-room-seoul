@@ -27,8 +27,11 @@ function limited(ip) {
 function allowedOrigin(req) {
   const origin = req.headers.get('origin');
   if (!origin) return true; // same-origin GET/POST from some browsers omit it
+  // Same host as the request survives project renames and custom domains.
+  let sameHost = false;
+  try { sameHost = new URL(origin).host === new URL(req.url).host; } catch { /* malformed origin */ }
   const allowed = [process.env.URL, process.env.DEPLOY_PRIME_URL, process.env.DEPLOY_URL].filter(Boolean);
-  return allowed.includes(origin) || origin.startsWith('http://localhost');
+  return sameHost || allowed.includes(origin) || origin.startsWith('http://localhost');
 }
 
 const json = (status, body) =>
