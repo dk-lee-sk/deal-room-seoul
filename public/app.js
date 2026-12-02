@@ -122,8 +122,21 @@ function showGate() {
     <div id="answers"></div></section>`;
   for (const tr of document.querySelectorAll('.stack tbody tr')) [...tr.cells].forEach((td, i) => { td.dataset.l = ['Case', ...RUBRIC.map((r) => r.label), 'Rule check'][i]; });
   $('runBtn').addEventListener('click', runEval);
+  checkLive();
   $('stopBtn').addEventListener('click', () => ctrl && ctrl.abort());
   $('skipBtn').addEventListener('click', () => showOutcome());
+}
+
+async function checkLive() {
+  let live = false;
+  try {
+    const r = await fetch('/api/claude', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ task: 'status' }) });
+    live = r.ok && (await r.json()).live === true;
+  } catch { live = false; }
+  if (live || !$('runBtn')) return;
+  $('runBtn').hidden = true; $('stopBtn').hidden = true;
+  $('skipBtn').textContent = 'See the committee’s decision'; $('skipBtn').classList.add('pri');
+  $('status').textContent = 'Live evaluation is switched off on this deployment, so the committee will decide on your choices. The test cases and rubric are shown above; the code that runs them is in the repository.';
 }
 
 async function runEval() {
@@ -176,7 +189,7 @@ function showOutcome() {
   const verdicts = ['Deal lost', 'Proof of concept extended', 'Signed: production go-ahead'];
   const why = [];
   if (ev) why.push(`The live evaluation passed ${ev.passed} of ${ev.total} rubric checks (${ev.rate}%) against a ${target}% bar.`);
-  else why.push('The live evaluation was not run, so the committee decided on the relationship alone and asked for proof before signing.');
+  else why.push('No live evaluation was run, so the committee decided on your choices alone and asked for proof before signing.');
   if (!state.threshold) why.push('No pass threshold was agreed up front, so the committee debated what “good” means.');
   if (trust < 60) why.push('The CISO is not yet convinced.');
   if (speed < 30) why.push('The deal lost momentum; budget moved to next year.');

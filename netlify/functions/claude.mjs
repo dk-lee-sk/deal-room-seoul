@@ -35,11 +35,12 @@ const json = (status, body) =>
 export default async (req, context) => {
   if (req.method !== 'POST') return json(405, { error: 'POST only' });
   if (!allowedOrigin(req)) return json(403, { error: 'Origin not allowed' });
-  if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: 'ANTHROPIC_API_KEY is not set on this site' });
-  if (limited(context.ip || 'unknown')) return json(429, { error: 'Too many runs. Try again in a few minutes.' });
-
   let body;
   try { body = await req.json(); } catch { return json(400, { error: 'Invalid JSON' }); }
+  // Lets the page show a clean "live evaluation off" state when no key is configured.
+  if (body.task === 'status') return json(200, { live: Boolean(process.env.ANTHROPIC_API_KEY) });
+  if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: 'Live evaluation is not enabled on this deployment' });
+  if (limited(context.ip || 'unknown')) return json(429, { error: 'Too many runs. Try again in a few minutes.' });
   const c = CASES.find((x) => x.id === body.id);
   if (!c) return json(400, { error: 'Unknown case' });
 

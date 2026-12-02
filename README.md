@@ -51,7 +51,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 netlify dev
 ```
 
-Without a key the game still runs; the final gate reports that the live evaluation could not run and decides on your choices alone.
+Without a key the game still runs end to end: the final gate shows "live evaluation switched off", hides the Run button and the committee decides on your choices alone. Add the key later and redeploy to switch it on.
 
 ## Adapting it
 
