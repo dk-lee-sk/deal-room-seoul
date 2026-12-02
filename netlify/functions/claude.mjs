@@ -48,10 +48,10 @@ export default async (req, context) => {
 
   let p, model, maxTokens;
   if (body.task === 'answer') {
-    p = answerPrompt(c); model = ANSWER_MODEL; maxTokens = 600;
+    p = answerPrompt(c); model = ANSWER_MODEL; maxTokens = 3000; // headroom: current models may think before answering
   } else if (body.task === 'grade') {
     const answer = String(body.answer || '').slice(0, 4000);
-    p = gradePrompt(c, answer); model = GRADER_MODEL; maxTokens = 200;
+    p = gradePrompt(c, answer); model = GRADER_MODEL; maxTokens = 2000;
   } else {
     return json(400, { error: 'Unknown task' });
   }
