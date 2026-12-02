@@ -37,9 +37,12 @@ Design choices:
 ## Deploy on Netlify
 
 1. In Netlify: **Add new project → Import an existing project → GitHub**, choose this repo. Build settings are read from `netlify.toml` (no build command; publish directory `public`).
-2. **Project configuration → Environment variables**: add `ANTHROPIC_API_KEY` (scope: Functions). Optional: `ANSWER_MODEL`, `GRADER_MODEL`, `RATE_LIMIT_PER_10MIN` (default 40).
+2. **Claude access**, either way:
+   - **Netlify AI Gateway (no Anthropic account):** on credit-based Netlify plans, Netlify injects `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL` into functions automatically; usage is billed in Netlify credits. Nothing to set.
+   - **Your own key:** add `ANTHROPIC_API_KEY` under **Project configuration → Environment variables** (scope: Functions). Setting your own key turns off gateway routing.
+   Optional for both: `ANSWER_MODEL`, `GRADER_MODEL`, `RATE_LIMIT_PER_10MIN` (default 40).
 3. Redeploy so the function picks up the variable.
-4. In the Anthropic Console, set a **monthly spend limit** on the key. The in-function rate limit is per instance and best-effort; the spend limit is the real cap.
+4. Cap spend: with your own key, set a **monthly spend limit** in the Anthropic Console; with the gateway, watch Netlify credit usage. The in-function rate limit is per instance and best-effort; the spend limit is the real cap.
 
 One full playthrough makes ten Claude calls (five answers, five grades).
 

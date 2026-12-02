@@ -7,7 +7,9 @@ import { CASES, answerPrompt, gradePrompt } from '../../public/data/evalset.js';
 
 export const config = { path: '/api/claude' };
 
-const API = 'https://api.anthropic.com/v1/messages';
+// On Netlify credit-based plans the AI Gateway injects ANTHROPIC_API_KEY and ANTHROPIC_BASE_URL;
+// with your own key, the base URL falls back to Anthropic's API.
+const API = `${(process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, '')}/v1/messages`;
 const ANSWER_MODEL = process.env.ANSWER_MODEL || 'claude-sonnet-5-5';
 const GRADER_MODEL = process.env.GRADER_MODEL || 'claude-haiku-5-5';
 const LIMIT = Number(process.env.RATE_LIMIT_PER_10MIN || 40);
